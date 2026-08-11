@@ -34,7 +34,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE_XLSX = ROOT / "data" / "source" / "Pendientes destacados en el Congreso.xlsx"
 BLOQUES_DIR = ROOT / "data" / "source" / "bloques"
 INFORMES_MD_DIR = ROOT / "data" / "source" / "informes"
-PDF_DIR = ROOT / "assets" / "pdf"
 OUT_DATA_DIR = ROOT / "assets" / "data"
 OUT_INFORMES_DIR = ROOT / "informes"
 
@@ -136,13 +135,15 @@ def build_expedientes():
 
         slug = slugify(nombre)
 
-        # informe: .md si el título de la col. Informe matchea un archivo, o PDF cargado a mano
-        informe_slug = None
-        if informe_titulo and informe_titulo in informe_files:
-            informe_slug = slug
-        # match explícito para Hojarasca (único informe en PDF, sin celda "Informe" en la planilla)
-        elif codigo_info["codigo"] == "CD-1/26" and list(PDF_DIR.glob("*Hojarasca*.pdf")):
-            informe_slug = slug
+        # match explícito para Hojarasca: la celda "Informe" de la planilla está vacía
+        # porque el insumo original es un informe de terceros en PDF (no un Google Doc
+        # propio). Se transcribió/adaptó a data/source/informes/Hojarasca.md para no
+        # redistribuir el PDF ajeno ni tergiversar su contenido.
+        if not informe_titulo and codigo_info["codigo"] == "CD-1/26" and "Hojarasca" in informe_files:
+            informe_titulo = "Hojarasca"
+
+        # informe: .md si el título de la col. Informe (o el match de arriba) matchea un archivo
+        informe_slug = slug if informe_titulo and informe_titulo in informe_files else None
 
         expedientes.append(
             {
@@ -245,29 +246,6 @@ INFORME_TEMPLATE = """<!doctype html>
 </html>
 """
 
-PDF_INFORME_TEMPLATE = """<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titulo} · Informe · Expedientes destacados</title>
-<link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body class="informe-page">
-<header class="informe-header">
-  <a class="volver" href="../index.html">&larr; Volver a expedientes</a>
-  <h1>{titulo}</h1>
-  <p class="informe-codigo">{codigo}</p>
-</header>
-<main class="informe-contenido informe-pdf">
-  <p><a class="descargar-pdf" href="../assets/pdf/{pdf_name}" target="_blank" rel="noopener">Descargar / abrir PDF &rarr;</a></p>
-  <iframe src="../assets/pdf/{pdf_name}" title="{titulo}"></iframe>
-</main>
-</body>
-</html>
-"""
-
-
 def build_informe_pages(expedientes):
     informe_files = {p.stem: p for p in INFORMES_MD_DIR.glob("*.md")}
     OUT_INFORMES_DIR.mkdir(parents=True, exist_ok=True)
@@ -280,17 +258,8 @@ def build_informe_pages(expedientes):
 
         titulo_esc = htmllib.escape(exp["nombre"])
         codigo_esc = htmllib.escape(exp["codigo"])
-
-        if exp["informe_titulo"] in informe_files:
-            contenido = render_informe_md(informe_files[exp["informe_titulo"]])
-            html_out = INFORME_TEMPLATE.format(titulo=titulo_esc, codigo=codigo_esc, contenido=contenido)
-        else:
-            # caso Hojarasca: informe cargado como PDF, no como .md
-            pdf_matches = list(PDF_DIR.glob("*Hojarasca*.pdf"))
-            pdf_name = pdf_matches[0].name
-            html_out = PDF_INFORME_TEMPLATE.format(
-                titulo=titulo_esc, codigo=codigo_esc, pdf_name=htmllib.escape(pdf_name)
-            )
+        contenido = render_informe_md(informe_files[exp["informe_titulo"]])
+        html_out = INFORME_TEMPLATE.format(titulo=titulo_esc, codigo=codigo_esc, contenido=contenido)
 
         (OUT_INFORMES_DIR / f"{exp['slug']}.html").write_text(html_out, encoding="utf-8")
 

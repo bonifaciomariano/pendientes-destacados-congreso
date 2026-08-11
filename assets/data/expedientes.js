@@ -270,7 +270,7 @@ window.EXPEDIENTES = [
       "link": "https://votaciones.hcdn.gob.ar/votacion/5919"
     },
     "observaciones": null,
-    "informe_titulo": null,
+    "informe_titulo": "Hojarasca",
     "informe_link": null,
     "informe_slug": "hojarasca",
     "tiene_informe": true

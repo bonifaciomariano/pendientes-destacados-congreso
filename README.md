@@ -21,7 +21,6 @@ scripts/build_data.py           script que cruza todo y genera los datos de la a
 
 assets/data/expedientes.js      datos de tarjetas/modal (window.EXPEDIENTES)
 assets/data/bloques.js          listado de legisladores y bloque (window.BLOQUES)
-assets/pdf/                     informes cargados directamente en PDF (ej. Hojarasca)
 assets/css/style.css            estilos (paleta institucional del Senado + Montserrat)
 assets/js/app.js                grilla, filtros, buscador y modal
 
@@ -52,11 +51,15 @@ Cuando cambie la planilla o se agreguen/actualicen informes:
    - No hace falta que todos los informes tengan la misma estructura de
      secciones: el script respeta los encabezados Markdown tal cual vienen
      en cada archivo, en el orden en que aparecen.
-   - Si un informe viene en PDF en lugar de `.md` (como pasó con Hojarasca),
-     copiarlo directamente a `assets/pdf/` — la subpágina lo va a embeber
-     con un visor y un link de descarga. Este caso especial está resuelto
-     a mano en `build_data.py` (buscar `Hojarasca` en el script); para otro
-     expediente con informe en PDF hay que agregar una regla equivalente.
+   - Si el insumo de un informe no es un Google Doc propio sino un documento
+     de terceros (PDF, informe ajeno, etc. — como pasó con Hojarasca), **no
+     se sube ni se embebe el archivo original** para evitar problemas de
+     derecho de autor. En su lugar se escribe a mano un `.md` con un resumen
+     adaptado y reescrito (fiel al contenido, sin copiarlo literalmente) y se
+     aclara la fuente en el propio texto. El caso de Hojarasca está resuelto
+     a mano en `build_data.py` (buscar `Hojarasca` en el script, que mapea la
+     fila aunque la celda "Informe" de la planilla esté vacía); para otro
+     expediente en la misma situación hay que agregar una regla equivalente.
 3. (Opcional) Actualizar `data/source/bloques/Senadores 2026.xlsx` y
    `data/source/bloques/diputados.csv` si cambia la composición de bloques.
    Hoy este dato se genera en `assets/data/bloques.js` pero todavía no se
@@ -79,8 +82,7 @@ Cuando cambie la planilla o se agreguen/actualicen informes:
 
 Como usa `fetch`-free `<script>` tags para los datos, alcanza con abrir
 `index.html` directo en el navegador. Si preferís servirlo (recomendado para
-que los links relativos a `informes/` y `assets/pdf/` se comporten igual que
-en producción):
+que los links relativos a `informes/` se comporten igual que en producción):
 
 ```bash
 python -m http.server 8000
