@@ -1,7 +1,5 @@
 # Ley Hojarasca — derogación de legislación obsoleta
 
-*Síntesis elaborada a partir de un informe de seguimiento parlamentario de terceros (no de autoría propia), usado como insumo de análisis. El contenido de esta página es un resumen adaptado y reescrito, no una copia del documento original.*
-
 ## Qué propone el proyecto
 
 El proyecto deroga o modifica un conjunto de leyes que el Poder Ejecutivo considera obsoletas, redundantes o incompatibles con la Constitución, agrupadas en seis motivos: (1) normas ya absorbidas por legislación posterior, (2) normas superadas por el paso del tiempo o el avance tecnológico, (3) normas que restringen libertades individuales, (4) normas que implican cargas burocráticas innecesarias, (5) normas que remiten a organismos o procesos que ya no existen, y (6) normas sobre entidades del sector público financiadas con fondos estatales. Las partidas presupuestarias que tenían asignadas las leyes derogadas pasan al Tesoro Nacional (art. 8°).
@@ -19,14 +17,14 @@ Una versión previa del proyecto fue presentada por el Poder Ejecutivo en octubr
 - **Sesión:** especial del 20/5/2026. Se aprobó la OD 25 sin modificaciones: 138 votos afirmativos, 96 negativos, 9 abstenciones, 1 sin votar, 13 ausentes.
 - Una ley del listado original del PEN (20.959, credencial de legisladores) quedó fuera del dictamen de mayoría y conserva su vigencia.
 
-## Argumentos a favor (según el informe)
+## Argumentos a favor
 
 - Desregulación y modernización administrativa: reduce trabas burocráticas y adecua la legislación a cambios tecnológicos y productivos.
 - Combate a la "inflación legislativa": exceso de normas en desuso por una cultura de hiperregulación.
 - Ordenamiento normativo: pone al día leyes sin aplicación efectiva desde hace años.
 - Competitividad: el exceso regulatorio genera inseguridad jurídica y costos para el sector privado.
 
-## Argumentos en contra (según el informe)
+## Argumentos en contra
 
 - No toda la normativa alcanzada estaría realmente obsoleta; algunas leyes merecían un análisis puntual en vez de una derogación en bloque.
 - Se elimina protección estatal en áreas como minería, medios, ciencia y producción pública de medicamentos.

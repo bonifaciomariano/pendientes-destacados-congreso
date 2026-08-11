@@ -43,21 +43,6 @@ a:hover { text-decoration: underline; }
   padding: 22px 28px;
 }
 
-.isologo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.5px;
-  flex-shrink: 0;
-}
-
 .marca-texto h1 {
   margin: 0;
   font-size: 17px;
