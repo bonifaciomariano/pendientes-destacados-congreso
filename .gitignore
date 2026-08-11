@@ -1,0 +1,8 @@
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# carpeta de entrada original (ya copiada a data/source/) — no se versiona duplicada
+/MD/

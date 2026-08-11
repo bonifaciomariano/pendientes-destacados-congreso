@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expedientes destacados · Senado</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="marca">
+  <div class="isologo">SN</div>
+  <div class="marca-texto">
+    <h1>Senado de la Nación</h1>
+    <p>Expedientes legislativos destacados</p>
+  </div>
+</header>
+
+<section class="filtros">
+  <div class="tabs">
+    <button data-camara="todos" class="activo">Todos</button>
+    <button data-camara="senado">Senado</button>
+    <button data-camara="diputados">Diputados</button>
+  </div>
+  <div class="buscador">
+    <input id="buscador" type="text" placeholder="Buscar por nombre, autor o comisión…">
+  </div>
+</section>
+
+<p class="contador" id="contador"></p>
+
+<main class="grilla" id="grilla"></main>
+
+<div class="overlay oculto" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="assets/data/expedientes.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

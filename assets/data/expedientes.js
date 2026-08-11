@@ -1,0 +1,357 @@
+window.EXPEDIENTES = [
+  {
+    "slug": "reforma-ley-de-sociedades",
+    "nombre": "Reforma ley de sociedades",
+    "autor": "PEN",
+    "codigo": "PE-193/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/193.26/PE/PL",
+    "camara_origen": "Senado",
+    "camara_actual": "Senado",
+    "giros": [
+      "Legislación general"
+    ],
+    "reuniones": {
+      "fechas": [
+        "24 jun 2026"
+      ],
+      "link": "https://www.senado.gob.ar/micrositios/nota/24010/noticias"
+    },
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": null,
+    "informe_titulo": "PL General de Sociedades",
+    "informe_link": "https://docs.google.com/document/d/15svZ8lgJq5ekR25pJPLwviJKKGgTNn6LkiMRG8BZb6o/edit?pli=1&tab=t.0",
+    "informe_slug": "reforma-ley-de-sociedades",
+    "tiene_informe": true
+  },
+  {
+    "slug": "derogacion-del-etiquetado-frontal",
+    "nombre": "Derogación del etiquetado frontal",
+    "autor": "PEN",
+    "codigo": "PE-186/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/186.26/PE/PL",
+    "camara_origen": "Senado",
+    "camara_actual": "Senado",
+    "giros": [
+      "Salud",
+      "Industria y comercio"
+    ],
+    "reuniones": null,
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": null,
+    "informe_titulo": "Etiquetado frontal",
+    "informe_link": "https://docs.google.com/document/d/14Z7Zt_yd9VjmHboS7Q5KC_u_zNITMlAJlDVtfJ84aHM/edit?tab=t.0",
+    "informe_slug": "derogacion-del-etiquetado-frontal",
+    "tiene_informe": true
+  },
+  {
+    "slug": "ludopatia-y-juegos-de-azar",
+    "nombre": "Ludopatía y juegos de azar",
+    "autor": "PEN",
+    "codigo": "PE-185/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/185.26/PE/PL",
+    "camara_origen": "Senado",
+    "camara_actual": "Senado",
+    "giros": [
+      "Salud",
+      "Legislación general",
+      "Justicia y asuntos penales"
+    ],
+    "reuniones": null,
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": "Existe 1/2 sanción de Diputados vigente en el Senado",
+    "informe_titulo": "PL Ludopatia",
+    "informe_link": "https://docs.google.com/document/d/1ZB9uPe3mHgaL1gWMyzs-vwVAkKsBC3JTzWWGkEQqsac/edit?tab=t.0",
+    "informe_slug": "ludopatia-y-juegos-de-azar",
+    "tiene_informe": true
+  },
+  {
+    "slug": "reforma-electoral",
+    "nombre": "Reforma electoral",
+    "autor": "PEN",
+    "codigo": "PE-102/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/102.26/PE/PL",
+    "camara_origen": "Senado",
+    "camara_actual": "Senado",
+    "giros": [
+      "Asuntos constitucionales"
+    ],
+    "reuniones": {
+      "fechas": [
+        "13 may 2026"
+      ],
+      "link": "https://www.senado.gob.ar/micrositios/nota/23816/noticias"
+    },
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": null,
+    "informe_titulo": "PL Reforma electoral integral",
+    "informe_link": "https://docs.google.com/document/d/15BHBmDcxSus-URPZQsUtDiKJcbGpsWhmpWw3i5s3jW0/edit?tab=t.0",
+    "informe_slug": "reforma-electoral",
+    "tiene_informe": true
+  },
+  {
+    "slug": "fraude-por-pensiones-por-invalidez",
+    "nombre": "Fraude por pensiones por invalidez",
+    "autor": "PEN",
+    "codigo": "PE-100/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/100.26/PE/PL",
+    "camara_origen": "Senado",
+    "camara_actual": "Senado",
+    "giros": [
+      "Trabajo y previsión social",
+      "Población y desarrollo humano",
+      "Presupuesto y hacienda"
+    ],
+    "reuniones": null,
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": null,
+    "informe_titulo": null,
+    "informe_link": null,
+    "informe_slug": null,
+    "tiene_informe": false
+  },
+  {
+    "slug": "salud-mental",
+    "nombre": "Salud mental",
+    "autor": "PEN",
+    "codigo": "PE-99/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/99.26/PE/PL",
+    "camara_origen": "Senado",
+    "camara_actual": "Senado",
+    "giros": [
+      "Salud",
+      "Legislación general"
+    ],
+    "reuniones": {
+      "fechas": [
+        "29/4/26",
+        "12/5/26",
+        "20/5/26"
+      ],
+      "link": "https://www.senado.gob.ar/micrositios/nota/23774/noticias"
+    },
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": null,
+    "informe_titulo": "PL Salud Mental",
+    "informe_link": "https://docs.google.com/document/d/1BRxP0b2Krm3mJm3BMfapC52GSOjnsoZVgyZsJJDGLQI/edit?tab=t.0",
+    "informe_slug": "salud-mental",
+    "tiene_informe": true
+  },
+  {
+    "slug": "inviolabilidad-de-la-propiedad-privada",
+    "nombre": "Inviolabilidad de la propiedad privada",
+    "autor": "PEN",
+    "codigo": "Diputados · N° 32",
+    "codigo_link": "https://www.hcdn.gob.ar/proyectos/detalle_tp_adjunto/index.html?id=290725",
+    "camara_origen": "Senado",
+    "camara_actual": "Diputados",
+    "giros": [
+      "Asuntos constitucionales",
+      "Legislación general"
+    ],
+    "reuniones": {
+      "fechas": [
+        "8/4/26 (HSN)",
+        "15/4/26 (HSN)",
+        "29/4/26 (HSN)"
+      ],
+      "link": "https://www.senado.gob.ar/micrositios/nota/23774/noticias"
+    },
+    "dictamen": {
+      "texto": "104/26 (HSN)",
+      "link": "https://www.senado.gob.ar/parlamentario/parlamentaria/ordenDelDiaResultadoLink/2026/104"
+    },
+    "resultado": {
+      "texto": "7 ago 2026",
+      "link": "https://www.senado.gob.ar/votaciones/detalleActa/2796"
+    },
+    "observaciones": null,
+    "informe_titulo": "CD IPP",
+    "informe_link": "https://docs.google.com/document/d/1fDg83Gn8UQczySecZoV55aqfaftfuxxaEoUQ0zudSJw/edit?tab=t.0",
+    "informe_slug": "inviolabilidad-de-la-propiedad-privada",
+    "tiene_informe": true
+  },
+  {
+    "slug": "super-rigi",
+    "nombre": "Super RIGI",
+    "autor": "PEN",
+    "codigo": "CD-6/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/6.26/CD/PL",
+    "camara_origen": "Diputados",
+    "camara_actual": "Senado",
+    "giros": [
+      "Presupuesto y hacienda",
+      "Economía nacional e inversión",
+      "Legislación general"
+    ],
+    "reuniones": {
+      "fechas": [
+        "3/6/26 (HCDN)",
+        "10/6/26 (HCDN)",
+        "17/6/26 (HCDN)"
+      ],
+      "link": "https://www.youtube.com/watch?v=JRQyX7OMS2s"
+    },
+    "dictamen": {
+      "texto": "149/26 (HCDN)",
+      "link": "https://www3.hcdn.gob.ar/dependencias/dcomisiones/periodo-144/144-149.pdf"
+    },
+    "resultado": {
+      "texto": "24 jun 2026",
+      "link": "https://votaciones.hcdn.gob.ar/votacion/5956"
+    },
+    "observaciones": null,
+    "informe_titulo": null,
+    "informe_link": null,
+    "informe_slug": null,
+    "tiene_informe": false
+  },
+  {
+    "slug": "zonas-frias",
+    "nombre": "Zonas frías",
+    "autor": "PEN",
+    "codigo": "CD-3/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/3.26/CD/PL",
+    "camara_origen": "Diputados",
+    "camara_actual": "Senado",
+    "giros": [
+      "Minería, energía y combustibles",
+      "Presupuesto y hacienda"
+    ],
+    "reuniones": {
+      "fechas": [
+        "13/5/26 (HCDN)"
+      ],
+      "link": "https://www.youtube.com/watch?v=Y3iNEEdFlmM&list=PL93Is8g0fzepsnF4-MIgauhI0zPX3Vo1k&index=2"
+    },
+    "dictamen": {
+      "texto": "84/26 (HCDN)",
+      "link": "https://www3.hcdn.gob.ar/dependencias/dcomisiones/periodo-144/144-84.pdf"
+    },
+    "resultado": {
+      "texto": "20 may 2026",
+      "link": "https://votaciones.hcdn.gob.ar/votacion/5931"
+    },
+    "observaciones": null,
+    "informe_titulo": "PL Zonas Frias",
+    "informe_link": "https://docs.google.com/document/d/1kZ57pSweBiLz-dvQRypM298Bek9LuoQsU1RAqtv2BW4/edit?tab=t.0",
+    "informe_slug": "zonas-frias",
+    "tiene_informe": true
+  },
+  {
+    "slug": "hojarasca",
+    "nombre": "Hojarasca",
+    "autor": "PEN",
+    "codigo": "CD-1/26",
+    "codigo_link": "https://www.senado.gob.ar/parlamentario/comisiones/verExp/1.26/CD/PL",
+    "camara_origen": "Diputados",
+    "camara_actual": "Senado",
+    "giros": [
+      "Asuntos constitucionales",
+      "Legislación general"
+    ],
+    "reuniones": {
+      "fechas": [
+        "21/4/26 (HCDN)"
+      ],
+      "link": "https://www.youtube.com/watch?v=tUt1uj28egI"
+    },
+    "dictamen": {
+      "texto": "135/26 (HSN)",
+      "link": "https://www.senado.gob.ar/parlamentario/parlamentaria/ordenDelDiaResultadoLink/2026/135"
+    },
+    "resultado": {
+      "texto": "20 may 2026",
+      "link": "https://votaciones.hcdn.gob.ar/votacion/5919"
+    },
+    "observaciones": null,
+    "informe_titulo": null,
+    "informe_link": null,
+    "informe_slug": "hojarasca",
+    "tiene_informe": true
+  },
+  {
+    "slug": "bcra",
+    "nombre": "BCRA",
+    "autor": "PEN",
+    "codigo": "Diputados · N° 7",
+    "codigo_link": "https://www.hcdn.gob.ar/proyectos/detalle_tp_adjunto/index.html?id=293445",
+    "camara_origen": "Diputados",
+    "camara_actual": "Diputados",
+    "giros": [
+      "Finanzas",
+      "Presupuesto y hacienda"
+    ],
+    "reuniones": {
+      "fechas": [
+        "5 ago 2026"
+      ],
+      "link": "https://www.youtube.com/watch?v=I5IXVomnDMY"
+    },
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": null,
+    "informe_titulo": null,
+    "informe_link": null,
+    "informe_slug": null,
+    "tiene_informe": false
+  },
+  {
+    "slug": "inocencia-fiscal-2",
+    "nombre": "Inocencia fiscal 2",
+    "autor": "PEN",
+    "codigo": "Diputados · N° 6",
+    "codigo_link": "https://www.hcdn.gob.ar/proyectos/detalle_tp_adjunto/index.html?id=293348",
+    "camara_origen": "Diputados",
+    "camara_actual": "Diputados",
+    "giros": [
+      "Presupuesto y hacienda",
+      "Legislación penal"
+    ],
+    "reuniones": {
+      "fechas": [
+        "5 ago 2026"
+      ],
+      "link": "https://www.youtube.com/watch?v=ycE_vgk9Qp0"
+    },
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": null,
+    "informe_titulo": null,
+    "informe_link": null,
+    "informe_slug": null,
+    "tiene_informe": false
+  },
+  {
+    "slug": "lobby",
+    "nombre": "Lobby",
+    "autor": "PEN",
+    "codigo": "Diputados · N° 4",
+    "codigo_link": "https://www.hcdn.gob.ar/proyectos/detalle_tp_adjunto/index.html?id=292179",
+    "camara_origen": "Diputados",
+    "camara_actual": "Diputados",
+    "giros": [
+      "Asuntos constitucionales",
+      "Legislación general"
+    ],
+    "reuniones": {
+      "fechas": [
+        "3/6/26",
+        "10/6/26"
+      ],
+      "link": "https://www.youtube.com/watch?v=04BtGovsg3w"
+    },
+    "dictamen": null,
+    "resultado": null,
+    "observaciones": null,
+    "informe_titulo": null,
+    "informe_link": null,
+    "informe_slug": null,
+    "tiene_informe": false
+  }
+];
