@@ -78,9 +78,37 @@ def parse_codigo(numero_raw: str, link: str | None, camara_actual: str) -> dict:
     return {"codigo": codigo, "link": link}
 
 
-def parse_reuniones(cell) -> dict | None:
-    """La celda puede traer varias fechas separadas por salto de línea,
-    todas comparten el mismo (único) hipervínculo de la celda."""
+# Excel solo permite un hipervínculo por celda: cuando una celda de "Reuniones de
+# comisión" trae varias fechas, todas comparten ese único link salvo que se agregue
+# acá el detalle real (a mano, pasado por el usuario) por expediente. Orden = orden
+# de las fechas en la celda.
+REUNIONES_LINKS_OVERRIDE = {
+    "salud-mental": [
+        "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
+        "https://www.senado.gob.ar/micrositios/nota/23807/noticias",
+        "https://www.senado.gob.ar/micrositios/nota/23853/noticias",
+    ],
+    "inviolabilidad-de-la-propiedad-privada": [
+        "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
+        "https://www.senado.gob.ar/micrositios/nota/23715/noticias",
+        "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
+    ],
+    "super-rigi": [
+        "https://www.youtube.com/watch?v=JRQyX7OMS2s",
+        "https://www.youtube.com/watch?v=wt99OlXKpp8",
+        "https://www.youtube.com/watch?v=KXNzEImozpE",
+    ],
+    "lobby": [
+        "https://www.youtube.com/watch?v=04BtGovsg3w",
+        "https://www.youtube.com/watch?v=m860bXKybu4",
+    ],
+}
+
+
+def parse_reuniones(cell, slug: str) -> list | None:
+    """La celda puede traer varias fechas separadas por salto de línea. Por defecto
+    todas comparten el único hipervínculo de la celda, salvo que haya un override
+    con el link real de cada fecha (ver REUNIONES_LINKS_OVERRIDE)."""
     valor, link = cell
     valor = clean_cell(valor)
     if valor is None:
@@ -89,7 +117,11 @@ def parse_reuniones(cell) -> dict | None:
         fechas = [fmt_fecha(valor)]
     else:
         fechas = [f.strip() for f in str(valor).split("\n") if f.strip()]
-    return {"fechas": fechas, "link": link}
+
+    overrides = REUNIONES_LINKS_OVERRIDE.get(slug)
+    if overrides and len(overrides) == len(fechas):
+        return [{"fecha": f, "link": l} for f, l in zip(fechas, overrides)]
+    return [{"fecha": f, "link": link} for f in fechas]
 
 
 def parse_link_cell(cell) -> dict | None:
@@ -120,7 +152,11 @@ def build_expedientes():
         giros = [clean_cell(row[i].value) for i in (5, 6, 7)]
         giros = [g for g in giros if g]
 
-        reuniones = parse_reuniones((row[8].value, row[8].hyperlink.target if row[8].hyperlink else None))
+        slug = slugify(nombre)
+
+        reuniones = parse_reuniones(
+            (row[8].value, row[8].hyperlink.target if row[8].hyperlink else None), slug
+        )
         dictamen = parse_link_cell((row[9].value, row[9].hyperlink.target if row[9].hyperlink else None))
         resultado = parse_link_cell((row[10].value, row[10].hyperlink.target if row[10].hyperlink else None))
         observaciones = clean_cell(row[11].value)
@@ -132,8 +168,6 @@ def build_expedientes():
             numero_cell.hyperlink.target if numero_cell.hyperlink else None,
             camara_actual,
         )
-
-        slug = slugify(nombre)
 
         # match explícito para Hojarasca: la celda "Informe" de la planilla está vacía
         # porque el insumo original es un informe de terceros en PDF (no un Google Doc

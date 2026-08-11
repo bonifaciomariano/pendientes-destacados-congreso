@@ -121,10 +121,10 @@
       .join('');
 
     const reunionesItems = exp.reuniones
-      ? exp.reuniones.fechas.map((f) => {
-          const fecha = `<span>${escapeHtml(f)}</span>`;
-          const link = exp.reuniones.link
-            ? `<a href="${exp.reuniones.link}" target="_blank" rel="noopener">Ver →</a>`
+      ? exp.reuniones.map((r) => {
+          const fecha = `<span>${escapeHtml(r.fecha)}</span>`;
+          const link = r.link
+            ? `<a href="${r.link}" target="_blank" rel="noopener">Ver →</a>`
             : '';
           return `${fecha}${link}`;
         })

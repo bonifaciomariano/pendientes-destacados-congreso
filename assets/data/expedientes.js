@@ -10,12 +10,12 @@ window.EXPEDIENTES = [
     "giros": [
       "Legislación general"
     ],
-    "reuniones": {
-      "fechas": [
-        "24 jun 2026"
-      ],
-      "link": "https://www.senado.gob.ar/micrositios/nota/24010/noticias"
-    },
+    "reuniones": [
+      {
+        "fecha": "24 jun 2026",
+        "link": "https://www.senado.gob.ar/micrositios/nota/24010/noticias"
+      }
+    ],
     "dictamen": null,
     "resultado": null,
     "observaciones": null,
@@ -78,12 +78,12 @@ window.EXPEDIENTES = [
     "giros": [
       "Asuntos constitucionales"
     ],
-    "reuniones": {
-      "fechas": [
-        "13 may 2026"
-      ],
-      "link": "https://www.senado.gob.ar/micrositios/nota/23816/noticias"
-    },
+    "reuniones": [
+      {
+        "fecha": "13 may 2026",
+        "link": "https://www.senado.gob.ar/micrositios/nota/23816/noticias"
+      }
+    ],
     "dictamen": null,
     "resultado": null,
     "observaciones": null,
@@ -126,14 +126,20 @@ window.EXPEDIENTES = [
       "Salud",
       "Legislación general"
     ],
-    "reuniones": {
-      "fechas": [
-        "29/4/26",
-        "12/5/26",
-        "20/5/26"
-      ],
-      "link": "https://www.senado.gob.ar/micrositios/nota/23774/noticias"
-    },
+    "reuniones": [
+      {
+        "fecha": "29/4/26",
+        "link": "https://www.senado.gob.ar/micrositios/nota/23774/noticias"
+      },
+      {
+        "fecha": "12/5/26",
+        "link": "https://www.senado.gob.ar/micrositios/nota/23807/noticias"
+      },
+      {
+        "fecha": "20/5/26",
+        "link": "https://www.senado.gob.ar/micrositios/nota/23853/noticias"
+      }
+    ],
     "dictamen": null,
     "resultado": null,
     "observaciones": null,
@@ -154,14 +160,20 @@ window.EXPEDIENTES = [
       "Asuntos constitucionales",
       "Legislación general"
     ],
-    "reuniones": {
-      "fechas": [
-        "8/4/26 (HSN)",
-        "15/4/26 (HSN)",
-        "29/4/26 (HSN)"
-      ],
-      "link": "https://www.senado.gob.ar/micrositios/nota/23774/noticias"
-    },
+    "reuniones": [
+      {
+        "fecha": "8/4/26 (HSN)",
+        "link": "https://www.senado.gob.ar/micrositios/nota/23774/noticias"
+      },
+      {
+        "fecha": "15/4/26 (HSN)",
+        "link": "https://www.senado.gob.ar/micrositios/nota/23715/noticias"
+      },
+      {
+        "fecha": "29/4/26 (HSN)",
+        "link": "https://www.senado.gob.ar/micrositios/nota/23774/noticias"
+      }
+    ],
     "dictamen": {
       "texto": "104/26 (HSN)",
       "link": "https://www.senado.gob.ar/parlamentario/parlamentaria/ordenDelDiaResultadoLink/2026/104"
@@ -189,14 +201,20 @@ window.EXPEDIENTES = [
       "Economía nacional e inversión",
       "Legislación general"
     ],
-    "reuniones": {
-      "fechas": [
-        "3/6/26 (HCDN)",
-        "10/6/26 (HCDN)",
-        "17/6/26 (HCDN)"
-      ],
-      "link": "https://www.youtube.com/watch?v=JRQyX7OMS2s"
-    },
+    "reuniones": [
+      {
+        "fecha": "3/6/26 (HCDN)",
+        "link": "https://www.youtube.com/watch?v=JRQyX7OMS2s"
+      },
+      {
+        "fecha": "10/6/26 (HCDN)",
+        "link": "https://www.youtube.com/watch?v=wt99OlXKpp8"
+      },
+      {
+        "fecha": "17/6/26 (HCDN)",
+        "link": "https://www.youtube.com/watch?v=KXNzEImozpE"
+      }
+    ],
     "dictamen": {
       "texto": "149/26 (HCDN)",
       "link": "https://www3.hcdn.gob.ar/dependencias/dcomisiones/periodo-144/144-149.pdf"
@@ -223,12 +241,12 @@ window.EXPEDIENTES = [
       "Minería, energía y combustibles",
       "Presupuesto y hacienda"
     ],
-    "reuniones": {
-      "fechas": [
-        "13/5/26 (HCDN)"
-      ],
-      "link": "https://www.youtube.com/watch?v=Y3iNEEdFlmM&list=PL93Is8g0fzepsnF4-MIgauhI0zPX3Vo1k&index=2"
-    },
+    "reuniones": [
+      {
+        "fecha": "13/5/26 (HCDN)",
+        "link": "https://www.youtube.com/watch?v=Y3iNEEdFlmM&list=PL93Is8g0fzepsnF4-MIgauhI0zPX3Vo1k&index=2"
+      }
+    ],
     "dictamen": {
       "texto": "84/26 (HCDN)",
       "link": "https://www3.hcdn.gob.ar/dependencias/dcomisiones/periodo-144/144-84.pdf"
@@ -255,12 +273,12 @@ window.EXPEDIENTES = [
       "Asuntos constitucionales",
       "Legislación general"
     ],
-    "reuniones": {
-      "fechas": [
-        "21/4/26 (HCDN)"
-      ],
-      "link": "https://www.youtube.com/watch?v=tUt1uj28egI"
-    },
+    "reuniones": [
+      {
+        "fecha": "21/4/26 (HCDN)",
+        "link": "https://www.youtube.com/watch?v=tUt1uj28egI"
+      }
+    ],
     "dictamen": {
       "texto": "135/26 (HSN)",
       "link": "https://www.senado.gob.ar/parlamentario/parlamentaria/ordenDelDiaResultadoLink/2026/135"
@@ -287,12 +305,12 @@ window.EXPEDIENTES = [
       "Finanzas",
       "Presupuesto y hacienda"
     ],
-    "reuniones": {
-      "fechas": [
-        "5 ago 2026"
-      ],
-      "link": "https://www.youtube.com/watch?v=I5IXVomnDMY"
-    },
+    "reuniones": [
+      {
+        "fecha": "5 ago 2026",
+        "link": "https://www.youtube.com/watch?v=I5IXVomnDMY"
+      }
+    ],
     "dictamen": null,
     "resultado": null,
     "observaciones": null,
@@ -313,12 +331,12 @@ window.EXPEDIENTES = [
       "Presupuesto y hacienda",
       "Legislación penal"
     ],
-    "reuniones": {
-      "fechas": [
-        "5 ago 2026"
-      ],
-      "link": "https://www.youtube.com/watch?v=ycE_vgk9Qp0"
-    },
+    "reuniones": [
+      {
+        "fecha": "5 ago 2026",
+        "link": "https://www.youtube.com/watch?v=ycE_vgk9Qp0"
+      }
+    ],
     "dictamen": null,
     "resultado": null,
     "observaciones": null,
@@ -339,13 +357,16 @@ window.EXPEDIENTES = [
       "Asuntos constitucionales",
       "Legislación general"
     ],
-    "reuniones": {
-      "fechas": [
-        "3/6/26",
-        "10/6/26"
-      ],
-      "link": "https://www.youtube.com/watch?v=04BtGovsg3w"
-    },
+    "reuniones": [
+      {
+        "fecha": "3/6/26",
+        "link": "https://www.youtube.com/watch?v=04BtGovsg3w"
+      },
+      {
+        "fecha": "10/6/26",
+        "link": "https://www.youtube.com/watch?v=m860bXKybu4"
+      }
+    ],
     "dictamen": null,
     "resultado": null,
     "observaciones": null,
