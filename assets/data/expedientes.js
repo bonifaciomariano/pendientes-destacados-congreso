@@ -12,8 +12,12 @@ window.EXPEDIENTES = [
     ],
     "reuniones": [
       {
-        "fecha": "24 jun 2026",
+        "fecha": "24/6/26",
         "link": "https://www.senado.gob.ar/micrositios/nota/24010/noticias"
+      },
+      {
+        "fecha": "11/8/26",
+        "link": "https://www.senado.gob.ar/micrositios/nota/24164/noticias"
       }
     ],
     "dictamen": null,
@@ -333,8 +337,12 @@ window.EXPEDIENTES = [
     ],
     "reuniones": [
       {
-        "fecha": "5 ago 2026",
+        "fecha": "5/8/26",
         "link": "https://www.youtube.com/watch?v=ycE_vgk9Qp0"
+      },
+      {
+        "fecha": "12/8/26",
+        "link": "https://www.youtube.com/watch?v=qyw226xlmq0"
       }
     ],
     "dictamen": null,

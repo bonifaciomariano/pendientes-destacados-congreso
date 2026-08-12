@@ -102,6 +102,14 @@ REUNIONES_LINKS_OVERRIDE = {
         "https://www.youtube.com/watch?v=04BtGovsg3w",
         "https://www.youtube.com/watch?v=m860bXKybu4",
     ],
+    "reforma-ley-de-sociedades": [
+        "https://www.senado.gob.ar/micrositios/nota/24010/noticias",
+        "https://www.senado.gob.ar/micrositios/nota/24164/noticias",
+    ],
+    "inocencia-fiscal-2": [
+        "https://www.youtube.com/watch?v=ycE_vgk9Qp0",
+        "https://www.youtube.com/watch?v=qyw226xlmq0",
+    ],
 }
 
 
