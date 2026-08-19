@@ -18,6 +18,10 @@ window.EXPEDIENTES = [
       {
         "fecha": "11/8/26",
         "link": "https://www.senado.gob.ar/micrositios/nota/24164/noticias"
+      },
+      {
+        "fecha": "19/8/26",
+        "link": "https://www.senado.gob.ar/prensa/24196/noticias"
       }
     ],
     "dictamen": null,

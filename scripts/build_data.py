@@ -105,6 +105,7 @@ REUNIONES_LINKS_OVERRIDE = {
     "reforma-ley-de-sociedades": [
         "https://www.senado.gob.ar/micrositios/nota/24010/noticias",
         "https://www.senado.gob.ar/micrositios/nota/24164/noticias",
+        "https://www.senado.gob.ar/prensa/24196/noticias",
     ],
     "inocencia-fiscal-2": [
         "https://www.youtube.com/watch?v=ycE_vgk9Qp0",
