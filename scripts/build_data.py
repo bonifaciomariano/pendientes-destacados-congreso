@@ -110,6 +110,10 @@ REUNIONES_LINKS_OVERRIDE = {
         "https://www.youtube.com/watch?v=ycE_vgk9Qp0",
         "https://www.youtube.com/watch?v=qyw226xlmq0",
     ],
+    "bcra": [
+        "https://www.youtube.com/watch?v=I5IXVomnDMY",
+        "https://www.youtube.com/watch?v=LJiWSKDWUpw",
+    ],
 }
 
 

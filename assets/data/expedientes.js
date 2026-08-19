@@ -311,11 +311,18 @@ window.EXPEDIENTES = [
     ],
     "reuniones": [
       {
-        "fecha": "5 ago 2026",
+        "fecha": "5/8/26",
         "link": "https://www.youtube.com/watch?v=I5IXVomnDMY"
+      },
+      {
+        "fecha": "12/8/26",
+        "link": "https://www.youtube.com/watch?v=LJiWSKDWUpw"
       }
     ],
-    "dictamen": null,
+    "dictamen": {
+      "texto": "211/26 (HCDN)",
+      "link": "https://www3.hcdn.gob.ar/dependencias/dcomisiones/periodo-144/144-211.pdf"
+    },
     "resultado": null,
     "observaciones": null,
     "informe_titulo": null,
@@ -345,7 +352,10 @@ window.EXPEDIENTES = [
         "link": "https://www.youtube.com/watch?v=qyw226xlmq0"
       }
     ],
-    "dictamen": null,
+    "dictamen": {
+      "texto": "209/26 (HCDN)",
+      "link": "https://www3.hcdn.gob.ar/dependencias/dcomisiones/periodo-144/144-209.pdf"
+    },
     "resultado": null,
     "observaciones": null,
     "informe_titulo": null,
