@@ -160,6 +160,12 @@
         </p>
       </div>
       <div class="modal-body">
+        ${exp.autor ? `<div class="modal-seccion"><h3>Autor</h3><p>${escapeHtml(exp.autor)}</p></div>` : ''}
+        ${
+          exp.otros_numeros && exp.otros_numeros.length
+            ? `<div class="modal-seccion"><h3>Otros expedientes acumulados</h3><p>${exp.otros_numeros.map(escapeHtml).join(', ')}</p></div>`
+            : ''
+        }
         ${giros ? `<div class="modal-seccion"><h3>Comisiones del giro actual</h3>${giros}</div>` : ''}
         ${seccionLista('Reuniones de comisión', reunionesItems)}
         ${seccionLista('Dictamen', dictamenItems)}

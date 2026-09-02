@@ -9,7 +9,6 @@ Lee:
   - data/source/Pendientes destacados en el Congreso.xlsx  (planilla curada)
   - data/source/bloques/*.xlsx, *.csv                       (senadores/diputados y bloques)
   - data/source/informes/*.md                                (informes de análisis)
-  - assets/pdf/*.pdf                                         (informes en PDF, ya copiados a mano)
 
 Escribe:
   - assets/data/expedientes.js   -> window.EXPEDIENTES = [...]
@@ -63,14 +62,20 @@ def clean_cell(value):
 
 
 def parse_codigo(numero_raw: str, link: str | None, camara_actual: str) -> dict:
-    """Deriva el código de expediente a partir de la col. N° y su hipervínculo."""
-    m = re.match(r"^\s*(\d+)", str(numero_raw))
-    n = m.group(1) if m else str(numero_raw)
+    """Deriva el código de expediente a partir de la col. N° y su hipervínculo.
+    Cuando la celda acumula varios expedientes (proyectos de distintos autores
+    sobre el mismo tema), se toma el primero como código principal."""
+    primero = str(numero_raw).split("\n")[0].strip()
+    m = re.match(r"^\s*(\d+)", primero)
+    n = m.group(1) if m else primero
 
     if link and "/PE/PL" in link:
         codigo = f"PE-{n}/26"
     elif link and "/CD/PL" in link:
         codigo = f"CD-{n}/26"
+    elif link and "/S/PL" in link:
+        # proyecto de origen Senado: la celda ya suele traer el código completo (S-N/AA)
+        codigo = primero if primero.upper().startswith("S-") else f"S-{n}/26"
     else:
         # todavía no tiene expediente propio en el Senado (link de hcdn.gob.ar u otro)
         codigo = f"{camara_actual} · N° {n}"
@@ -78,50 +83,74 @@ def parse_codigo(numero_raw: str, link: str | None, camara_actual: str) -> dict:
     return {"codigo": codigo, "link": link}
 
 
+def parse_otros_numeros(numero_raw: str) -> list:
+    """Cuando la celda de N° acumula varios expedientes (proyectos de distintos
+    autores sobre el mismo tema), devuelve los que no son el principal."""
+    lineas = [l.strip() for l in str(numero_raw).split("\n") if l.strip()]
+    return lineas[1:]
+
+
+def parse_autores(autor_raw) -> str | None:
+    """La col. Autor puede traer una lista con viñetas ("* Fulano") cuando hay
+    varios expedientes acumulados de distintos autores sobre el mismo tema."""
+    autor_raw = clean_cell(autor_raw)
+    if autor_raw is None:
+        return None
+    if "\n" not in str(autor_raw):
+        return str(autor_raw)
+    lineas = [re.sub(r"^\*\s*", "", l.strip()) for l in str(autor_raw).split("\n") if l.strip()]
+    return ", ".join(lineas)
+
+
+# Reconoce fechas tipo d/m/aa, d/m/aaaa o dd/mm/aaaa, con un sufijo opcional entre
+# paréntesis (ej. "(HSN)", "(HCDN)"), sin importar si en la celda están separadas
+# por salto de línea o por un espacio.
+FECHA_RE = re.compile(r"\d{1,2}/\d{1,2}/\d{2,4}(?:\s*\([^)]*\))?")
+
 # Excel solo permite un hipervínculo por celda: cuando una celda de "Reuniones de
 # comisión" trae varias fechas, todas comparten ese único link salvo que se agregue
-# acá el detalle real (a mano, pasado por el usuario) por expediente. Orden = orden
-# de las fechas en la celda.
+# acá el link real de esa fecha puntual (a mano, pasado por el usuario).
 REUNIONES_LINKS_OVERRIDE = {
-    "salud-mental": [
-        "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
-        "https://www.senado.gob.ar/micrositios/nota/23807/noticias",
-        "https://www.senado.gob.ar/micrositios/nota/23853/noticias",
-    ],
-    "inviolabilidad-de-la-propiedad-privada": [
-        "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
-        "https://www.senado.gob.ar/micrositios/nota/23715/noticias",
-        "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
-    ],
-    "super-rigi": [
-        "https://www.youtube.com/watch?v=JRQyX7OMS2s",
-        "https://www.youtube.com/watch?v=wt99OlXKpp8",
-        "https://www.youtube.com/watch?v=KXNzEImozpE",
-    ],
-    "lobby": [
-        "https://www.youtube.com/watch?v=04BtGovsg3w",
-        "https://www.youtube.com/watch?v=m860bXKybu4",
-    ],
-    "reforma-ley-de-sociedades": [
-        "https://www.senado.gob.ar/micrositios/nota/24010/noticias",
-        "https://www.senado.gob.ar/micrositios/nota/24164/noticias",
-        "https://www.senado.gob.ar/prensa/24196/noticias",
-    ],
-    "inocencia-fiscal-2": [
-        "https://www.youtube.com/watch?v=ycE_vgk9Qp0",
-        "https://www.youtube.com/watch?v=qyw226xlmq0",
-    ],
-    "bcra": [
-        "https://www.youtube.com/watch?v=I5IXVomnDMY",
-        "https://www.youtube.com/watch?v=LJiWSKDWUpw",
-    ],
+    "salud-mental": {
+        "29/4/26": "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
+        "12/5/26": "https://www.senado.gob.ar/micrositios/nota/23807/noticias",
+        "20/5/26": "https://www.senado.gob.ar/micrositios/nota/23853/noticias",
+    },
+    "inviolabilidad-de-la-propiedad-privada": {
+        "8/4/26 (HSN)": "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
+        "15/4/26 (HSN)": "https://www.senado.gob.ar/micrositios/nota/23715/noticias",
+        "29/4/26 (HSN)": "https://www.senado.gob.ar/micrositios/nota/23774/noticias",
+    },
+    "super-rigi": {
+        "3/6/26 (HCDN)": "https://www.youtube.com/watch?v=JRQyX7OMS2s",
+        "10/6/26 (HCDN)": "https://www.youtube.com/watch?v=wt99OlXKpp8",
+        "17/6/26 (HCDN)": "https://www.youtube.com/watch?v=KXNzEImozpE",
+    },
+    "lobby": {
+        "3/6/26": "https://www.youtube.com/watch?v=04BtGovsg3w",
+        "10/6/26": "https://www.youtube.com/watch?v=m860bXKybu4",
+    },
+    "reforma-ley-de-sociedades": {
+        "24/6/26": "https://www.senado.gob.ar/micrositios/nota/24010/noticias",
+        "11/8/26": "https://www.senado.gob.ar/micrositios/nota/24164/noticias",
+        "19/8/26": "https://www.senado.gob.ar/prensa/24196/noticias",
+    },
+    "inocencia-fiscal-2": {
+        "5/8/26": "https://www.youtube.com/watch?v=ycE_vgk9Qp0",
+        "12/8/26": "https://www.youtube.com/watch?v=qyw226xlmq0",
+    },
+    "bcra": {
+        "5/8/26": "https://www.youtube.com/watch?v=I5IXVomnDMY",
+        "12/8/26": "https://www.youtube.com/watch?v=LJiWSKDWUpw",
+    },
 }
 
 
 def parse_reuniones(cell, slug: str) -> list | None:
-    """La celda puede traer varias fechas separadas por salto de línea. Por defecto
-    todas comparten el único hipervínculo de la celda, salvo que haya un override
-    con el link real de cada fecha (ver REUNIONES_LINKS_OVERRIDE)."""
+    """La celda puede traer varias fechas separadas por salto de línea o por un
+    espacio. Por defecto todas comparten el único hipervínculo de la celda, salvo
+    que haya un override con el link real de esa fecha puntual (ver
+    REUNIONES_LINKS_OVERRIDE)."""
     valor, link = cell
     valor = clean_cell(valor)
     if valor is None:
@@ -129,12 +158,10 @@ def parse_reuniones(cell, slug: str) -> list | None:
     if isinstance(valor, datetime):
         fechas = [fmt_fecha(valor)]
     else:
-        fechas = [f.strip() for f in str(valor).split("\n") if f.strip()]
+        fechas = FECHA_RE.findall(str(valor)) or [str(valor).strip()]
 
-    overrides = REUNIONES_LINKS_OVERRIDE.get(slug)
-    if overrides and len(overrides) == len(fechas):
-        return [{"fecha": f, "link": l} for f, l in zip(fechas, overrides)]
-    return [{"fecha": f, "link": link} for f in fechas]
+    overrides = REUNIONES_LINKS_OVERRIDE.get(slug, {})
+    return [{"fecha": f, "link": overrides.get(f, link)} for f in fechas]
 
 
 def parse_link_cell(cell) -> dict | None:
@@ -158,7 +185,7 @@ def build_expedientes():
         if not nombre:
             continue
 
-        autor = clean_cell(row[1].value)
+        autor = parse_autores(row[1].value)
         numero_cell = row[2]
         camara_origen = clean_cell(row[3].value)
         camara_actual = clean_cell(row[4].value)
@@ -181,12 +208,13 @@ def build_expedientes():
             numero_cell.hyperlink.target if numero_cell.hyperlink else None,
             camara_actual,
         )
+        otros_numeros = parse_otros_numeros(numero_cell.value)
 
-        # match explícito para Hojarasca: la celda "Informe" de la planilla está vacía
-        # porque el insumo original es un informe de terceros en PDF (no un Google Doc
-        # propio). Se transcribió/adaptó a data/source/informes/Hojarasca.md para no
-        # redistribuir el PDF ajeno ni tergiversar su contenido.
-        if not informe_titulo and codigo_info["codigo"] == "CD-1/26" and "Hojarasca" in informe_files:
+        # match explícito para Hojarasca: la celda "Informe" de la planilla apunta al
+        # PDF de terceros original (o está vacía), no a un Google Doc propio. Se
+        # transcribió/adaptó a data/source/informes/Hojarasca.md para no redistribuir
+        # el PDF ajeno ni tergiversar su contenido.
+        if codigo_info["codigo"] == "CD-1/26" and "Hojarasca" in informe_files:
             informe_titulo = "Hojarasca"
 
         # informe: .md si el título de la col. Informe (o el match de arriba) matchea un archivo
@@ -199,6 +227,7 @@ def build_expedientes():
                 "autor": autor,
                 "codigo": codigo_info["codigo"],
                 "codigo_link": codigo_info["link"],
+                "otros_numeros": otros_numeros,
                 "camara_origen": camara_origen,
                 "camara_actual": camara_actual,
                 "giros": giros,

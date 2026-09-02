@@ -40,11 +40,23 @@ Cuando cambie la planilla o se agreguen/actualicen informes:
    Resultados 1/2 sanción, Observaciones, Informe).
    - La columna **N°** debe tener el hipervínculo real al expediente
      (`.../PE/PL` → código `PE-N/26`, `.../CD/PL` → código `CD-N/26`,
-     cualquier otro link, ej. hcdn.gob.ar → todavía no tiene expediente propio
-     en el Senado).
+     `.../S/PL` → código `S-N/26`, cualquier otro link, ej. hcdn.gob.ar →
+     todavía no tiene expediente propio en el Senado).
    - La columna **Informe** debe tener como texto el mismo nombre que el
      archivo `.md` del informe (sin la extensión), y el link al Google Doc
      original.
+   - Cuando un expediente acumula varios proyectos de distintos autores sobre
+     el mismo tema (ej. Biocombustibles), las columnas **Autor** y **N°**
+     pueden traer varias líneas separadas por salto de línea (una por
+     proyecto, en el mismo orden). El script toma la primera línea de N°
+     como código principal de la tarjeta y el resto queda listado en el
+     modal como "Otros expedientes acumulados".
+   - Si una celda de **Reuniones de comisión** tiene varias fechas con links
+     distintos (Excel solo permite uno por celda), agregar el detalle real
+     a mano en `REUNIONES_LINKS_OVERRIDE` dentro de `build_data.py` (clave =
+     slug del expediente, valor = diccionario fecha → link tal como aparece
+     en la celda). Las fechas que no estén en el override comparten el único
+     link de la celda.
 2. Agregar/actualizar los `.md` de informes en `data/source/informes/`. El
    nombre del archivo (sin `.md`) tiene que coincidir exactamente con el
    texto de la columna Informe de la planilla para esa fila.
